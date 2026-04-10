@@ -1,0 +1,133 @@
+import React, { useState } from 'react';
+import { Scissors, Clock, MapPin, Phone, Star, VK, Send, Menu, X } from 'lucide-react';
+
+const PodolskBarber = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const services = [
+    { title: "Мужская стрижка", price: "1200", time: "60 мин" },
+    { title: "Стрижка бороды", price: "800", time: "30 мин" },
+    { title: "Комплекс (Голова + Борода)", price: "1800", time: "90 мин" },
+    { title: "Детская стрижка", price: "1000", time: "45 мин" },
+  ];
+
+  return (
+    <div className="bg-[#0f0f0f] text-gray-100 min-h-screen font-sans antialiased">
+      
+      {/* Fixed Mobile Button - Dikidi uslubida */}
+      <div className="fixed bottom-6 left-0 right-0 z-50 px-4 md:hidden">
+        <button className="w-full bg-[#e67e22] text-white py-4 rounded-xl font-bold text-lg shadow-lg active:scale-95 transition-transform">
+          Записаться онлайн
+        </button>
+      </div>
+
+      {/* Navigation */}
+      <nav className="border-b border-white/5 bg-black/50 backdrop-blur-lg sticky top-0 z-40">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="text-2xl font-black tracking-tighter text-[#e67e22]">LEGEND <span className="text-white">BARBER</span></div>
+          <div className="hidden md:flex gap-8 text-sm font-medium uppercase tracking-widest">
+            <a href="#services" className="hover:text-[#e67e22] transition">Услуги</a>
+            <a href="#masters" className="hover:text-[#e67e22] transition">Мастера</a>
+            <a href="#contacts" className="hover:text-[#e67e22] transition">Контакты</a>
+          </div>
+          <button className="hidden md:block bg-white text-black px-6 py-2 rounded-full font-bold hover:bg-[#e67e22] hover:text-white transition">
+            Записаться
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-black/60 z-10"></div>
+        <img 
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80" 
+          className="absolute inset-0 w-full h-full object-cover" 
+          alt="Barbershop Interior"
+        />
+        <div className="relative z-20 text-center px-4">
+          <div className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 mb-6">
+            <Star className="text-yellow-500" size={16} fill="currentColor" />
+            <span className="text-sm font-medium">4.9 на Яндекс Картах (Подольск)</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight italic uppercase">
+            Твой стиль — <br/><span className="text-[#e67e22]">наша работа</span>
+          </h1>
+          <p className="text-gray-300 max-w-lg mx-auto mb-8 text-lg">
+            Премиальный сервис в центре Подольска. Стрижем с характером с 2018 года.
+          </p>
+        </div>
+      </section>
+
+      {/* Info Cards */}
+      <section className="max-w-5xl mx-auto px-4 -mt-16 relative z-30 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          { icon: <MapPin className="text-[#e67e22]" />, t: "Адрес", d: "г. Подольск, ул. Ленина, 12" },
+          { icon: <Clock className="text-[#e67e22]" />, t: "Время", d: "Ежедневно: 10:00 — 22:00" },
+          { icon: <Phone className="text-[#e67e22]" />, t: "Телефон", d: "+7 (999) 000-00-00" },
+        ].map((item, i) => (
+          <div key={i} className="bg-[#1a1a1a] p-6 rounded-2xl border border-white/5 shadow-2xl">
+            <div className="mb-3">{item.icon}</div>
+            <h3 className="font-bold text-lg">{item.t}</h3>
+            <p className="text-gray-400 text-sm">{item.d}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Services */}
+      <section id="services" className="max-w-3xl mx-auto px-4 py-24">
+        <h2 className="text-3xl font-black mb-12 flex items-center gap-4">
+          <Scissors className="text-[#e67e22]" /> УСЛУГИ И ЦЕНЫ
+        </h2>
+        <div className="space-y-4">
+          {services.map((s, i) => (
+            <div key={i} className="group bg-[#1a1a1a] hover:bg-[#222] p-6 rounded-2xl flex justify-between items-center border border-white/5 transition-all cursor-pointer">
+              <div>
+                <h4 className="font-bold text-lg group-hover:text-[#e67e22] transition">{s.title}</h4>
+                <p className="text-gray-500 text-sm flex items-center gap-1">
+                  <Clock size={14} /> {s.time}
+                </p>
+              </div>
+              <div className="text-right italic font-black text-xl">
+                {s.price} ₽
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Social Links & Map */}
+      <section id="contacts" className="max-w-5xl mx-auto px-4 py-24 border-t border-white/5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div>
+            <h2 className="text-3xl font-black mb-6 uppercase">Следи за нами</h2>
+            <p className="text-gray-400 mb-8">Записывайтесь через соцсети или мессенджеры — там мы отвечаем быстрее всего.</p>
+            <div className="flex gap-4">
+              <a href="#" className="w-14 h-14 bg-[#0077ff] rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg shadow-[#0077ff]/20">
+                <span className="font-bold">VK</span>
+              </a>
+              <a href="#" className="w-14 h-14 bg-[#229ED9] rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg shadow-[#229ED9]/20">
+                <Send size={24} fill="white" />
+              </a>
+            </div>
+          </div>
+          <div className="bg-[#1a1a1a] h-64 rounded-3xl border border-white/5 overflow-hidden flex items-center justify-center relative">
+             {/* Yandex Map Placeholder */}
+             <div className="absolute inset-0 grayscale opacity-50">
+               <img src="https://api-maps.yandex.ru/services/constructor/1.0/static/?um=constructor%3A..." className="w-full h-full object-cover" alt="Map" />
+             </div>
+             <div className="relative z-10 text-center">
+               <MapPin className="mx-auto mb-2 text-[#e67e22]" size={32} />
+               <p className="font-bold">Открыть в Навигаторе</p>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-12 text-center text-gray-600 text-sm border-t border-white/5">
+        © 2026 Legend Barber Podolsk. Все права защищены.
+      </footer>
+    </div>
+  );
+};
+
+export default PodolskBarber;
